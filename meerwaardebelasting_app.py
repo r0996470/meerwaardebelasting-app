@@ -14,52 +14,63 @@ st.set_page_config(
 # ─── CSS STYLING ────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-    /* Import font */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    /* ═══════════════════════════════════════════════
+       FONTS & BASE
+    ═══════════════════════════════════════════════ */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Inter', sans-serif;
+        color: #1e293b;
     }
 
-    /* Main background */
+    /* Light grey page background */
     .stApp {
-        background: #f5f7fa;
+        background: #f0f4f9;
     }
 
-    /* Hide default header */
-    header[data-testid="stHeader"] {
-        background: transparent;
-    }
+    /* Hide default Streamlit header & footer */
+    header[data-testid="stHeader"] { background: transparent; }
+    footer { visibility: hidden; }
+    #MainMenu { visibility: hidden; }
 
-    /* ── Top branding bar ── */
+    /* ═══════════════════════════════════════════════
+       BRAND HEADER BAR
+    ═══════════════════════════════════════════════ */
     .brand-bar {
-        background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%);
-        padding: 18px 32px;
-        border-radius: 12px;
+        background: linear-gradient(135deg, #0f2d52 0%, #1d5199 100%);
+        padding: 20px 28px;
+        border-radius: 16px;
         margin-bottom: 24px;
         display: flex;
         align-items: center;
-        gap: 16px;
-        box-shadow: 0 4px 16px rgba(26,58,92,0.18);
+        gap: 18px;
+        box-shadow: 0 6px 24px rgba(15,45,82,0.22);
     }
     .brand-bar h1 {
-        color: #fff;
-        font-size: 1.45rem;
-        font-weight: 700;
+        color: #ffffff;
+        font-size: 1.4rem;
+        font-weight: 800;
         margin: 0;
-        letter-spacing: -0.3px;
+        letter-spacing: -0.4px;
     }
     .brand-bar p {
-        color: rgba(255,255,255,0.75);
-        font-size: 0.82rem;
-        margin: 2px 0 0 0;
+        color: rgba(255,255,255,0.65);
+        font-size: 0.8rem;
+        margin: 3px 0 0 0;
+        font-weight: 400;
     }
     .brand-icon {
-        font-size: 2.2rem;
+        font-size: 2.4rem;
         line-height: 1;
+        background: rgba(255,255,255,0.12);
+        border-radius: 12px;
+        padding: 8px 10px;
     }
 
-    /* ── Progress stepper ── */
+    /* ═══════════════════════════════════════════════
+       PROGRESS STEPPER
+    ═══════════════════════════════════════════════ */
     .stepper {
         display: flex;
         align-items: center;
@@ -73,197 +84,272 @@ st.markdown("""
         gap: 8px;
     }
     .step-circle {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        border: 2px solid #d1d5db;
-        background: #fff;
-        color: #9ca3af;
+        border: 2px solid #cbd5e1;
+        background: #ffffff;
+        color: #94a3b8;
         transition: all 0.3s;
     }
     .step-circle.active {
-        background: #2563a8;
-        border-color: #2563a8;
-        color: #fff;
-        box-shadow: 0 0 0 4px rgba(37,99,168,0.15);
+        background: #1d5199;
+        border-color: #1d5199;
+        color: #ffffff;
+        box-shadow: 0 0 0 5px rgba(29,81,153,0.15);
     }
     .step-circle.done {
-        background: #16a34a;
-        border-color: #16a34a;
-        color: #fff;
+        background: #059669;
+        border-color: #059669;
+        color: #ffffff;
     }
     .step-label {
         font-size: 0.72rem;
         font-weight: 500;
-        color: #9ca3af;
+        color: #94a3b8;
         white-space: nowrap;
     }
-    .step-label.active { color: #2563a8; font-weight: 600; }
-    .step-label.done   { color: #16a34a; }
+    .step-label.active { color: #1d5199; font-weight: 700; }
+    .step-label.done   { color: #059669; font-weight: 600; }
     .step-connector {
-        width: 40px;
+        width: 44px;
         height: 2px;
-        background: #e5e7eb;
+        background: #e2e8f0;
         margin: 0 4px;
+        border-radius: 2px;
     }
-    .step-connector.done { background: #16a34a; }
+    .step-connector.done { background: #059669; }
 
-    /* ── Cards ── */
+    /* ═══════════════════════════════════════════════
+       CARDS (form sections)
+    ═══════════════════════════════════════════════ */
     .card {
-        background: #fff;
-        border-radius: 14px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-        border: 1px solid #e8ecf1;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 26px 30px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border: 1px solid #e2e8f0;
     }
     .card h3 {
-        color: #1a3a5c;
-        font-size: 1.05rem;
+        color: #0f2d52;
+        font-size: 1.0rem;
         font-weight: 700;
-        margin: 0 0 18px 0;
-        padding-bottom: 12px;
-        border-bottom: 2px solid #e8f0fb;
+        margin: 0 0 20px 0;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #dbeafe;
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    /* ── Result boxes ── */
+    /* ═══════════════════════════════════════════════
+       RESULT HERO BOX
+    ═══════════════════════════════════════════════ */
     .result-main {
-        background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%);
-        border-radius: 14px;
-        padding: 28px 32px;
-        color: #fff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        color: #ffffff;
         text-align: center;
         margin-bottom: 20px;
-        box-shadow: 0 4px 20px rgba(37,99,168,0.25);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.18);
     }
     .result-main .label {
-        font-size: 0.82rem;
-        opacity: 0.8;
+        font-size: 0.75rem;
+        opacity: 0.85;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 6px;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+        margin-bottom: 8px;
     }
     .result-main .amount {
-        font-size: 2.8rem;
+        font-size: 3rem;
         font-weight: 800;
-        letter-spacing: -1px;
+        letter-spacing: -1.5px;
         margin: 0;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
     .result-main .sub {
-        font-size: 0.82rem;
-        opacity: 0.7;
-        margin-top: 4px;
+        font-size: 0.8rem;
+        opacity: 0.75;
+        margin-top: 6px;
+        font-weight: 500;
     }
 
+    /* ═══════════════════════════════════════════════
+       METRIC GRID (3 boxes)
+    ═══════════════════════════════════════════════ */
     .metric-grid {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
-        gap: 14px;
-        margin-bottom: 20px;
+        gap: 12px;
+        margin-bottom: 18px;
     }
     .metric-box {
-        background: #fff;
-        border-radius: 12px;
-        padding: 18px 16px;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 18px 14px;
         text-align: center;
-        border: 1px solid #e8ecf1;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
     .metric-box .m-label {
-        font-size: 0.72rem;
-        color: #6b7280;
+        font-size: 0.68rem;
+        color: #64748b;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        margin-bottom: 6px;
+        letter-spacing: 0.7px;
+        font-weight: 600;
+        margin-bottom: 8px;
     }
     .metric-box .m-val {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #1a3a5c;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #0f2d52;
     }
-    .metric-box .m-val.green { color: #16a34a; }
-    .metric-box .m-val.orange { color: #d97706; }
-    .metric-box .m-val.red { color: #dc2626; }
+    /* Semantic colours — all dark enough to read on white */
+    .metric-box .m-val.green  { color: #059669; }
+    .metric-box .m-val.orange { color: #b45309; }
+    .metric-box .m-val.red    { color: #dc2626; }
 
-    /* ── Advice box ── */
+    /* ═══════════════════════════════════════════════
+       ADVICE / INFO BLOCKS
+       All have dark text on a light tinted background
+    ═══════════════════════════════════════════════ */
     .advice-block {
-        background: #f0f7ff;
-        border-left: 4px solid #2563a8;
-        border-radius: 0 10px 10px 0;
-        padding: 16px 20px;
-        margin: 12px 0;
-        font-size: 0.88rem;
-        color: #1a3a5c;
-        line-height: 1.6;
+        background: #eff6ff;
+        border-left: 4px solid #2563eb;
+        border-radius: 0 12px 12px 0;
+        padding: 14px 18px;
+        margin: 10px 0;
+        font-size: 0.875rem;
+        color: #1e3a5f;          /* dark navy — easily readable */
+        line-height: 1.65;
     }
     .advice-block.warning {
         background: #fffbeb;
         border-left-color: #d97706;
-        color: #78350f;
+        color: #7c2d12;          /* dark brown — easily readable */
     }
     .advice-block.success {
         background: #f0fdf4;
-        border-left-color: #16a34a;
-        color: #14532d;
+        border-left-color: #059669;
+        color: #14532d;          /* dark green — easily readable */
     }
-    .advice-block strong { display: block; margin-bottom: 4px; font-size: 0.92rem; }
+    .advice-block strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
 
-    /* ── Niet van toepassing banner ── */
+    /* ═══════════════════════════════════════════════
+       NOT-APPLICABLE & SUCCESS BANNERS
+    ═══════════════════════════════════════════════ */
     .not-applicable {
         background: #f0fdf4;
-        border: 2px solid #16a34a;
-        border-radius: 14px;
-        padding: 24px 28px;
+        border: 2px solid #059669;
+        border-radius: 16px;
+        padding: 28px 32px;
         text-align: center;
         color: #14532d;
     }
-    .not-applicable h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .not-applicable h2 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
 
-    /* ── Buttons ── */
+    /* ═══════════════════════════════════════════════
+       BUTTONS
+       Primary = dark blue with WHITE text (readable!)
+       Secondary = white with dark border
+    ═══════════════════════════════════════════════ */
     .stButton > button {
         border-radius: 10px !important;
         font-weight: 600 !important;
-        height: 46px !important;
+        height: 48px !important;
         font-size: 0.9rem !important;
-        transition: all 0.2s !important;
+        transition: all 0.2s ease !important;
+        color: #1e293b !important;           /* dark text on secondary */
+        border: 2px solid #cbd5e1 !important;
+        background: #ffffff !important;
     }
-    div[data-testid="column"] .stButton > button[kind="primary"] {
-        background: #2563a8 !important;
-        border-color: #2563a8 !important;
+    .stButton > button:hover {
+        border-color: #94a3b8 !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+    }
+    /* Primary (blue) buttons — white text */
+    div[data-testid="column"] .stButton > button[kind="primary"],
+    .stButton > button[kind="primary"] {
+        background: #1d5199 !important;
+        border-color: #1d5199 !important;
+        color: #ffffff !important;           /* white text — high contrast */
+        box-shadow: 0 3px 10px rgba(29,81,153,0.3) !important;
+    }
+    div[data-testid="column"] .stButton > button[kind="primary"]:hover,
+    .stButton > button[kind="primary"]:hover {
+        background: #163d75 !important;
+        border-color: #163d75 !important;
     }
 
-    /* ── Inputs ── */
-    .stSelectbox > div > div, .stNumberInput > div > div, .stDateInput > div > div {
+    /* ═══════════════════════════════════════════════
+       FORM INPUTS — rounded corners, subtle focus ring
+    ═══════════════════════════════════════════════ */
+    .stSelectbox > div > div,
+    .stNumberInput > div > div,
+    .stDateInput > div > div {
         border-radius: 10px !important;
     }
 
-    /* ── Info tooltip ── */
-    .info-tip {
-        display: inline-block;
-        background: #e8f0fb;
-        color: #2563a8;
-        border-radius: 50%;
-        width: 18px;
-        height: 18px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-align: center;
-        line-height: 18px;
-        cursor: help;
-        margin-left: 4px;
+    /* ═══════════════════════════════════════════════
+       STREAMLIT NATIVE INFO/SUCCESS/WARNING BOXES
+       Override to ensure dark readable text
+    ═══════════════════════════════════════════════ */
+    div[data-testid="stAlert"] {
+        border-radius: 12px !important;
+        font-size: 0.875rem !important;
+    }
+    /* Info box */
+    div[data-testid="stAlert"][kind="info"],
+    .stAlert > div[data-baseweb="notification"][kind="info"] {
+        color: #1e3a5f !important;
+    }
+    /* Warning box */
+    div[data-testid="stAlert"][kind="warning"] {
+        color: #7c2d12 !important;
+    }
+    /* Success box */
+    div[data-testid="stAlert"][kind="success"] {
+        color: #14532d !important;
     }
 
-    /* Hide Streamlit footer */
-    footer { visibility: hidden; }
-    #MainMenu { visibility: hidden; }
+    /* ═══════════════════════════════════════════════
+       EXPANDER (info accordion)
+    ═══════════════════════════════════════════════ */
+    details summary {
+        font-weight: 600 !important;
+        color: #1d5199 !important;
+        font-size: 0.875rem !important;
+    }
+    details[open] {
+        background: #eff6ff;
+        border-radius: 10px;
+        padding: 4px 12px 12px 12px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       DIVIDER
+    ═══════════════════════════════════════════════ */
+    hr {
+        border: none;
+        border-top: 1px solid #e2e8f0;
+        margin: 20px 0;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -908,8 +994,12 @@ elif stap == 4:
 
 # ─── FOOTER ──────────────────────────────────────────────────────────────────
 st.markdown("""
-<div style="text-align:center; color:#9ca3af; font-size:0.75rem; margin-top:32px; padding-bottom:16px;">
-    Martens-Beysen © 2026 · Deze tool is louter informatief en vervangt geen fiscaal advies. 
+<div style="text-align:center; color:#9ca3af; font-size:0.75rem; margin-top:32px; padding-bottom:8px;">
+    Martens-Beysen © 2026 · Brenda van den Dries 
+</div>
+
+<div style="text-align:center; color:#9ca3af; font-size:0.75rem; margin-top:8px; padding-bottom:16px;">
+    Deze tool is louter informatief en vervangt geen fiscaal advies. 
     Raadpleeg steeds een expert voor uw persoonlijke situatie.
 </div>
 """, unsafe_allow_html=True)
